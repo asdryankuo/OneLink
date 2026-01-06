@@ -1,0 +1,15 @@
+.git
+.gitignore
+node_modules
+frontend/node_modules
+frontend/dist
+backend/__pycache__
+backend/*.pyc
+*.log
+.env
+.DS_Store
+README.md
+.vscode
+.idea
+*.md
+docker-compose.yml

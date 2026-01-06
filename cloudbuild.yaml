@@ -1,0 +1,51 @@
+steps:
+  # 建置 Docker 映像
+  - name: 'gcr.io/cloud-builders/docker'
+    args:
+      - 'build'
+      - '-t'
+      - 'gcr.io/$PROJECT_ID/onelink:$COMMIT_SHA'
+      - '-t'
+      - 'gcr.io/$PROJECT_ID/onelink:latest'
+      - '.'
+
+  # 推送映像到 Container Registry
+  - name: 'gcr.io/cloud-builders/docker'
+    args:
+      - 'push'
+      - 'gcr.io/$PROJECT_ID/onelink:$COMMIT_SHA'
+
+  - name: 'gcr.io/cloud-builders/docker'
+    args:
+      - 'push'
+      - 'gcr.io/$PROJECT_ID/onelink:latest'
+
+  # 部署到 Cloud Run
+  - name: 'gcr.io/google.com/cloudsdktool/cloud-sdk'
+    entrypoint: gcloud
+    args:
+      - 'run'
+      - 'deploy'
+      - 'onelink'
+      - '--image'
+      - 'gcr.io/$PROJECT_ID/onelink:$COMMIT_SHA'
+      - '--region'
+      - 'asia-east1'
+      - '--platform'
+      - 'managed'
+      - '--allow-unauthenticated'
+      - '--port'
+      - '8000'
+      - '--memory'
+      - '512Mi'
+      - '--timeout'
+      - '300'
+      - '--max-instances'
+      - '10'
+
+images:
+  - 'gcr.io/$PROJECT_ID/onelink:$COMMIT_SHA'
+  - 'gcr.io/$PROJECT_ID/onelink:latest'
+
+options:
+  logging: CLOUD_LOGGING_ONLY

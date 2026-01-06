@@ -1,0 +1,18 @@
+authtoken: ${NGROK_AUTHTOKEN}
+version: "2"
+region: jp  # 使用日本區域（延遲較低）
+
+tunnels:
+  frontend:
+    addr: frontend:5173
+    proto: http
+    schemes:
+      - https
+    inspect: true
+    
+  backend:
+    addr: backend:8000
+    proto: http
+    schemes:
+      - https
+    inspect: true
