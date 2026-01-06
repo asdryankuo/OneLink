@@ -1,0 +1,26 @@
+runtime: python312
+
+# 處理靜態檔案
+handlers:
+  # 處理所有靜態資源 (js, css, images 等)
+  - url: /assets
+    static_dir: dist/assets
+    secure: always
+
+  # 處理根目錄的靜態檔案
+  - url: /(.*\.(ico|png|jpg|jpeg|gif|svg|webp|woff|woff2|ttf|eot))$
+    static_files: dist/\1
+    upload: dist/.*\.(ico|png|jpg|jpeg|gif|svg|webp|woff|woff2|ttf|eot)$
+    secure: always
+
+  # 所有其他請求都導向 index.html (支援 SPA 路由)
+  - url: /.*
+    static_files: dist/index.html
+    upload: dist/index.html
+    secure: always
+
+# 自動擴展配置
+automatic_scaling:
+  min_instances: 0
+  max_instances: 2
+  target_cpu_utilization: 0.65

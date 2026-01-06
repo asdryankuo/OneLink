@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import './App.css'
 import ChatRoom from './components/ChatRoom'
+import { API_ENDPOINTS } from './config'
 
 function App() {
   const [roomId, setRoomId] = useState<string>('')
@@ -28,7 +29,7 @@ function App() {
 
     try {
       // 呼叫後端 API 建立房間並設定密碼
-      const response = await fetch('/api/room/create', {
+      const response = await fetch(API_ENDPOINTS.createRoom, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -58,7 +59,7 @@ function App() {
 
   const checkRoomPassword = async (roomIdToCheck: string) => {
     try {
-      const response = await fetch(`/api/room/${roomIdToCheck}/has-password`)
+      const response = await fetch(API_ENDPOINTS.checkPassword(roomIdToCheck))
       const data = await response.json()
       setNeedsPassword(data.has_password)
       return data.has_password
@@ -93,7 +94,7 @@ function App() {
 
       if (hasPassword) {
         // 驗證密碼
-        const response = await fetch('/api/room/verify', {
+        const response = await fetch(API_ENDPOINTS.verifyPassword, {
           method: 'POST',
           headers: {
             'Content-Type': 'application/json',

@@ -109,6 +109,28 @@ class ConnectionManager:
         }
         await self.broadcast(room_id, json.dumps(system_message), exclude_websocket)
     
+    async def broadcast_bytes(self, room_id: str, data: bytes, exclude_websocket: WebSocket = None):
+        """向房間內所有連線廣播二進位資料（用於檔案分塊）"""
+        if room_id not in self.active_connections:
+            return
+        
+        disconnected = []
+        for connection in self.active_connections[room_id]:
+            # 排除特定連線（例如發送者自己）
+            if exclude_websocket and connection == exclude_websocket:
+                continue
+            
+            try:
+                await connection.send_bytes(data)
+            except Exception as e:
+                logger.error(f"發送二進位資料失敗: {e}")
+                disconnected.append(connection)
+        
+        # 清理斷線的連線
+        for connection in disconnected:
+            self.disconnect(connection, room_id)
+
+    
     def get_room_size(self, room_id: str) -> int:
         """取得房間內的連線數量"""
         if room_id not in self.active_connections:

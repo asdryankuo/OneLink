@@ -1,0 +1,10 @@
+# 這個檔案指定哪些檔案不應該上傳到 Google App Engine
+# 我們只上傳 dist/ 目錄和 app.yaml
+
+# 排除所有檔案
+*
+
+# 但保留 dist/ 目錄和 app.yaml
+!dist/
+!dist/**
+!app.yaml

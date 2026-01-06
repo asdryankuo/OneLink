@@ -34,12 +34,13 @@ function MessageList({ messages, currentUserId }: MessageListProps) {
         return (bytes / (1024 * 1024)).toFixed(1) + ' MB'
     }
 
-    const downloadFile = (content: string, filename: string, mimeType: string) => {
+    const downloadFile = (blobUrl: string, filename: string) => {
         const link = document.createElement('a')
-        link.href = `data:${mimeType};base64,${content}`
+        link.href = blobUrl
         link.download = filename
         link.click()
     }
+
 
     return (
         <div className="message-list">
@@ -74,7 +75,7 @@ function MessageList({ messages, currentUserId }: MessageListProps) {
                                 </div>
                                 <button
                                     className="btn btn-download"
-                                    onClick={() => downloadFile(msg.content, msg.filename!, msg.mime_type!)}
+                                    onClick={() => downloadFile(msg.content, msg.filename!)}
                                 >
                                     下載
                                 </button>
